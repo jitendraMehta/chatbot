@@ -21,8 +21,6 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 async def chat_endpoint(request: ChatRequest):
-    # bot_reply = ask_bot(request.query, request.thread_id)
-    # return {"reply": bot_reply}
     return StreamingResponse(
         ask_bot(request.query, request.thread_id),
         media_type="text/plain"
